@@ -1,0 +1,551 @@
+@font-face {
+    font-family: "Benguiat";
+    src: url(fontes/Benguiat\ Bold.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+body {
+    color: rgba(255, 255, 255, 0.9);
+    background-color: black;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    /*isso serve para esconder a barra de rolagem do eixo X e deixar somente a do Y pois tem elementos que tranbordam o tamanho da tela como é o caso o The experience do Footer*/
+}
+
+button {
+    font-family: "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+button {
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    border: none;
+    gap: 12px;
+    padding: 16px 0px;
+    /*primeiro numero cima e baixo, segundo laterais*/
+    border-bottom: 1px solid white;
+    outline: none;
+}
+
+section {
+    width: 100%;
+    padding: 7vw;
+}
+
+.bg-monstro {
+    z-index: 2;
+    position: relative;
+    background-color: #0c0102;
+    background-image: url(src/bg-sec2.webp);
+    background-position: center;
+    background-size: cover;
+}
+
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 4vw;
+    position: absolute;
+    /*essa linha de codigo que faz a logo da netflix e o IM. ficar em cima da imagem que eu coloquei como background na hero, pois caso nao tivesse ele iria estar acima da imagem com um backgrouns colocado no body*/
+    z-index: 9;
+}
+
+.hero {
+    /*background-image: url("src/hero.webp"); essa era a maneira que estava a imagem no site porem vou fazer as animações com JS entao tive que colocar elementos no meu HTML*/
+    width: 100%;
+    height: 100vh;
+    background-position: 50% 0%;
+    /*alinha a imagem ao centro tanto na horizontal quando na vertical*/
+    background-size: cover;
+    /*reajusta o tamanho da imagem para que ela cubra a div mostrando assim toda a imagem ajustada*/
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7vw 7vw 7vw;
+    position: relative;
+
+    .left,
+    .right {
+        width: 30%;
+        z-index: 3;
+    }
+
+    picture{
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        z-index: 1;
+
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+    }
+
+
+    .left {
+        h3 {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            font-family: "Benguiat", sans-serif;
+            font-size: 4vw;
+        }
+    }
+
+    .right {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+
+        p {
+            text-align: end;
+            font-size: 2vw;
+            margin-bottom: 32px;
+            z-index: 10;
+        }
+
+    }
+
+}
+
+.hero::before {
+    content: "";/*sem isso o elemento before nao existe ele nao iria ser visivel na tela*/
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 2;/*atraves desse z index eu manupulei a camada em que os elemnetos ficariam se fica em cima ou em baixo, nesse before ele contem um content vazio que e pra nao exibir elementos porem com posicionamento correto preenchendo a tela toda e com uma coloracao de gradiente na vertical dei prioridade no indice dele em relacao as imagens porem dei um indice maior para os textos da hero para que o gradiente fique pra baixo*/
+    left: 0;
+    top: 0;
+    background: linear-gradient(180deg,
+            rgba(12, 1, 2, 0) 0%,
+            #0c0102 100%);
+}
+
+.city-Section {
+    width: 100%;
+    padding: 0 7vw 7vw 7vw;
+
+    .title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        h2 {
+            font-weight: 300;
+        }
+    }
+
+    .cards {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 52px;
+
+        .card {
+            background-image: url(src/card1.webp);
+            width: 32%;
+            aspect-ratio: 16/9;
+            /*isso aqui e pra imagem se adaptar aem altura e largura com o tamanho da tela*/
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .card:nth-child(2) {
+            background-image: url(src/card2.webp);
+        }
+
+        .card:nth-child(3) {
+            background-image: url(src/card3.webp);
+        }
+    }
+
+}
+
+.depoimentos-Section {
+    width: 100%;
+    padding: 0 7vw 7vw 7vw;
+
+    .logotipos {
+        margin-top: 52px;
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+    }
+
+    .depoimentos {
+        margin-top: 62px;
+        display: flex;
+        justify-content: space-between;
+
+        .depoimento {
+            width: 30%;
+            aspect-ratio: 16/9;
+        }
+    }
+}
+
+.agradecimentos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    background-color: #0c0102;
+
+    h2 {
+        margin-bottom: 42px;
+        font-weight: 300;
+    }
+
+    ul {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        li{
+            white-space: nowrap;
+        }
+    }
+
+}
+
+#preLoader{
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    background-color: #0c0102;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    svg{
+        width: 40vw;
+        height: auto;
+        
+        path{
+            fill: rgb(114, 0, 0);
+            stroke: rgb(255, 68, 68);
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+        }
+    }
+}
+
+footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: url(src/bg-footer.webp);
+    background-position: center;
+    background-size: cover;
+
+    .footer-content {
+        display: flex;
+        width: 100%;
+        padding: 7vw;
+
+        .left-content {
+            width: 30%;
+
+            h3 {
+                font-size: 24px;
+                font-weight: 500;
+                letter-spacing: 4px;
+            }
+
+            h2 {
+                font-family: "Benguiat", sans-serif;
+                font-size: 4vw;
+            }
+        }
+
+        .right-content {
+            display: flex;
+            flex: 1;
+            justify-content: end;
+            gap: 6%;
+            align-items: end;
+
+            h3 {
+                font-size: 18px;
+                font-weight: 500;
+                margin-bottom: 16px;
+            }
+
+            .redes-sociais {
+                ul {
+                    display: flex;
+                    justify-content: space-between;
+                }
+            }
+
+            .institucional {
+                nav {
+                    p {
+                        cursor: pointer;
+                    }
+                }
+
+            }
+        }
+    }
+
+    .footer-logotipos {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 4vw;
+    }
+
+    .texto-infinito {
+        width: max-content;
+        display: flex;
+        margin-bottom: 0;
+        color: rgb(197, 197, 197);
+
+        h3 {
+            font-size: 12vw;
+            font-family: "Benguiat", sans-serif;
+            mix-blend-mode: color-dodge;
+            animation: textoInfinito 10s infinite linear;
+        }
+    }
+}
+
+@keyframes textoInfinito {
+    100% {
+        transform: translateX(-100%);
+        padding-left: 8vw;
+    }
+}
+
+/* Responsividade */
+
+@media (max-width: 1500px) {
+
+    /*.city-Section .cards .card{/*isso serve para acesssar a classe que eu ir colocando as suas filhas dentro, e isso tem prioridade de estilização por especificidade
+        se eu tivesse colocado so card e uma estilizaáo e esse ele pegaria esse pois fui mais cuidadoso com o caminho de onde eu desejo essas propriedades
+        display: none;
+    }*/
+    .city-Section {
+        padding: 4vw;
+    }
+}
+
+@media (max-width: 1400px) {
+    .city-Section .cards .card {
+        flex-direction: column;
+        justify-content: end;
+        align-items: start;
+    }
+}
+
+@media (max-width: 600px) {
+    section {
+        padding: 4vw;
+    }
+
+    h2 {
+        font-size: 6vw;
+    }
+
+    header h2 {
+        font-size: 28px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 26% 4vw 0;
+
+        .left,
+        .right {
+            width: 100%;
+        }
+
+        .left {
+
+            h3,
+            h1 {
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 12vw;
+            }
+
+        }
+
+        .right {
+            align-items: start;
+
+            p {
+                font-size: 6vw;
+                text-align: start;
+                margin-bottom: 4%;
+            }
+        }
+    }
+
+    .city-Section {
+        margin-top: 80px;
+
+        button {
+            display: none;
+        }
+
+        .cards {
+            margin-top: 20px;
+            flex-direction: column;
+            gap: 20px;
+
+            .card {
+                width: 100%;
+            }
+        }
+    }
+
+    .depoimentos-Section {
+        .logotipos {
+
+            img:nth-child(1),
+            img:nth-child(3) {
+                width: 20%;
+            }
+
+            img:nth-child(2) {
+                width: 40%;
+            }
+        }
+
+        .depoimentos {
+            flex-direction: column;
+            /*para colocalos um abaixo do outro ao inves de ficar na horizontal*/
+            gap: 48px;
+
+            .depoimento {
+                width: 100%;
+            }
+        }
+    }
+
+    .agradecimentos {
+        /*revisar depois a questão das pausas quando acaba o conteudo da UL*/
+        overflow: hidden;
+        width: 100%;
+        margin-top: 40px 0px;
+
+        h2 {
+            text-align: center;
+            font-size: 4vw;
+        }
+
+        ul li{
+            font-size: 12px;
+            margin-right: 50px;
+        }
+        ul{
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+
+    }
+
+    footer {
+        .footer-content {
+            width: 100%;
+            align-items: start;
+            flex-direction: column;
+            display: flex;
+
+            .left-content {
+                /*para alinhar essa parte ao centro
+                eu estava errando pois nao estava dando a largura dessa div como 100%, entao eu tentava alinhar ela ao centro porem ela nao tinha centro para ser alinhado*/
+                width: 100%;
+                margin-bottom: 16vh;
+
+                h2,
+                h3 {
+                    text-align: center;
+                }
+
+                h2 {
+                    font-size: 12vw;
+
+                }
+            }
+
+            .right-content {
+                flex-wrap: wrap;
+
+                /*esse flax wrap serve para que quando eu tenho por exemplo 3 elementos e eu quero que eles nao se expremam na tela, entao eu passo essa propriedade que quando eles chegaram na largura maxima ele vai quebrar e mandar os outros elementos para baixo*/
+                .redes-sociais {
+                    display: flex;
+                    justify-content: center;
+                    flex-direction: column;
+                    align-items: center;
+                    width: 100%;
+                    margin: 40px 0px 32px;
+                    /*Ordem: superior laterais e inferior*/
+
+                    ul {
+                        gap: 2vw;
+                    }
+                }
+
+                .parceiro-midia {
+                    width: 50%;
+
+                    img {
+                        width: 100%;
+                    }
+                }
+
+                .institucional {
+                    display: flex;
+                    flex-direction: column;
+
+                    nav ul li p {
+                        text-align: end;
+                    }
+                }
+
+            }
+        }
+
+        .footer-logotipos {
+            margin-top: 28px;
+        }
+
+        .texto-infinito h3 {
+            font-size: 20vw;
+        }
+    }
+}
